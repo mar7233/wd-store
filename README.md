@@ -17,7 +17,11 @@
 
 <a href="docs/wd-demo.mp4"><img src="docs/preview.gif" alt="WD studio preview" width="760"></a>
 
-**▶ [Watch the full 90-second demo](docs/wd-demo.mp4)**
+
+
+https://github.com/user-attachments/assets/851b37ec-3b94-434b-8f6f-4fbbca283dc8
+
+
 
 </div>
 
