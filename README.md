@@ -30,6 +30,20 @@ WD (**ود**) is an online store for modest fashion built around **Mariam**, a c
 
 I designed and built it end to end: the character and the brand, the storefront, the database, the server functions, the AI assistant, the admin panel, and the security tests.
 
+## The idea
+
+### 1. Style it before you buy it
+Most online stores show each piece on its own, so a customer only finds out at home that the top and the skirt she bought don't go together. WD turns that around: **the customer styles the outfit first and sees the full result on Mariam before buying**. She can combine pieces in the studio, try ready-made looks, and ask the WD assistant which colours go together and which size fits her — like having a stylist in the shop. Then she buys exactly the combination she liked.
+
+### 2. An original character instead of real models
+Every look is modelled by **Mariam, an original illustrated character**, not by photos of real people or images taken from other sites. This was a deliberate choice:
+- **Privacy** — no real person's photos are used or published.
+- **No copyright or brand issues** — all artwork, the character, the looks and the WD brand are original, so nothing is copied from another store or brand.
+- **A consistent identity** — one recognisable character across every look gives the store its own visual style.
+
+### 3. Ready to grow into a real store
+WD is built to be used for real, not only as a demo. From the admin panel the owner can add, edit, hide or remove pieces, set prices, sizes and stock, and manage orders and discount codes. New looks can be added, and the illustrated images can later be replaced by a brand's own product photos without changing the code.
+
 ## Features
 
 **For customers**
