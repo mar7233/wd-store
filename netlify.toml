@@ -1,0 +1,11 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+# security headers are in public/_headers (copied into dist on build)
+
+# plain http -> https is automatic on Netlify; force the primary domain
+# [[redirects]]
+#   from = "https://www.your-domain.com/*"
+#   to = "https://your-domain.com/:splat"
+#   status = 301
+#   force = true

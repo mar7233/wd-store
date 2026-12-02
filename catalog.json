@@ -1,0 +1,1565 @@
+{
+ "currency": "EGP",
+ "note": "Sample prices and stock for the first collection. Replace from the admin panel or the seed before launch.",
+ "categories": {
+  "tops": {
+   "ar": "بلوزات وقمصان",
+   "en": "Tops & shirts"
+  },
+  "skirts": {
+   "ar": "تنانير",
+   "en": "Skirts"
+  },
+  "dresses": {
+   "ar": "فساتين وعباءات",
+   "en": "Dresses & abayas"
+  },
+  "outerwear": {
+   "ar": "معاطف وكيمونو",
+   "en": "Coats & kimonos"
+  },
+  "pants": {
+   "ar": "بناطيل",
+   "en": "Trousers"
+  },
+  "hijabs": {
+   "ar": "أحجبة",
+   "en": "Hijabs"
+  },
+  "accessories": {
+   "ar": "حقائب وإكسسوارات",
+   "en": "Bags & accessories"
+  }
+ },
+ "products": [
+  {
+   "slug": "navy-balloon-top",
+   "cat": "tops",
+   "price": 1150,
+   "fit": "oversized",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "navy",
+   "crop": [
+    56,
+    33,
+    0.44
+   ],
+   "name": {
+    "ar": "توب كحلي بأكمام منفوخة",
+    "en": "Navy balloon-sleeve top"
+   },
+   "color": {
+    "ar": "كحلي",
+    "en": "Navy",
+    "hex": "#202842"
+   },
+   "desc": {
+    "ar": "توب واسع بأكمام منفوخة وكشكشة في الأسفل، يُلبس طقمًا مع التنورة الطويلة الكحلية.",
+    "en": "Oversized top with balloon sleeves and a gathered hem. Pairs with the navy maxi skirt."
+   }
+  },
+  {
+   "slug": "navy-maxi-skirt",
+   "cat": "skirts",
+   "price": 850,
+   "fit": "skirt",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "navy",
+   "crop": [
+    50,
+    72,
+    0.5
+   ],
+   "name": {
+    "ar": "تنورة طويلة كحلية",
+    "en": "Navy maxi skirt"
+   },
+   "color": {
+    "ar": "كحلي داكن",
+    "en": "Deep navy",
+    "hex": "#23252f"
+   },
+   "desc": {
+    "ar": "تنورة طويلة واسعة بخصر مطّاطي.",
+    "en": "Flared maxi skirt with an elastic waist."
+   }
+  },
+  {
+   "slug": "cream-oversized-sweater",
+   "cat": "tops",
+   "price": 950,
+   "fit": "oversized",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "cream",
+   "crop": [
+    52,
+    31,
+    0.42
+   ],
+   "name": {
+    "ar": "كنزة واسعة بلون كريمي",
+    "en": "Cream oversized sweater"
+   },
+   "color": {
+    "ar": "كريمي",
+    "en": "Cream",
+    "hex": "#ecdcc2"
+   },
+   "desc": {
+    "ar": "كنزة واسعة بأساور ضيقة.",
+    "en": "Relaxed sweater with fitted cuffs."
+   }
+  },
+  {
+   "slug": "black-pleated-skirt",
+   "cat": "skirts",
+   "price": 780,
+   "fit": "skirt",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "cream",
+   "crop": [
+    50,
+    70,
+    0.5
+   ],
+   "name": {
+    "ar": "تنورة بليسيه سوداء",
+    "en": "Black pleated skirt"
+   },
+   "color": {
+    "ar": "أسود",
+    "en": "Black",
+    "hex": "#161616"
+   },
+   "desc": {
+    "ar": "تنورة بليسيه طويلة تتحرك مع الخطوات.",
+    "en": "Long pleated skirt that moves as you walk."
+   }
+  },
+  {
+   "slug": "grey-open-abaya",
+   "cat": "dresses",
+   "price": 1650,
+   "fit": "relaxed",
+   "sizes": [
+    "S/M",
+    "L/XL"
+   ],
+   "look": "grey",
+   "crop": [
+    52,
+    52,
+    0.95
+   ],
+   "name": {
+    "ar": "عباءة رمادية مفتوحة",
+    "en": "Grey open abaya"
+   },
+   "color": {
+    "ar": "رمادي فاتح",
+    "en": "Light grey",
+    "hex": "#a8a7a3"
+   },
+   "desc": {
+    "ar": "عباءة مفتوحة بأكمام واسعة، تُلبس فوق فستان أو طقم.",
+    "en": "Open-front abaya with wide sleeves, worn over a dress or a set."
+   }
+  },
+  {
+   "slug": "black-inner-dress",
+   "cat": "dresses",
+   "price": 900,
+   "fit": "relaxed",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "grey",
+   "crop": [
+    50,
+    72,
+    0.5
+   ],
+   "name": {
+    "ar": "فستان أسود داخلي",
+    "en": "Black slip dress"
+   },
+   "color": {
+    "ar": "أسود",
+    "en": "Black",
+    "hex": "#151515"
+   },
+   "desc": {
+    "ar": "فستان أسود طويل وبسيط، أساس لأي عباءة أو معطف.",
+    "en": "A simple long black dress, the base under any abaya or coat."
+   }
+  },
+  {
+   "slug": "cocoa-hoodie-dress",
+   "cat": "dresses",
+   "price": 1450,
+   "fit": "oversized",
+   "sizes": [
+    "S/M",
+    "L/XL"
+   ],
+   "look": "cocoa",
+   "crop": [
+    58,
+    52,
+    0.95
+   ],
+   "name": {
+    "ar": "فستان بقلنسوة بلون الكاكاو",
+    "en": "Cocoa hoodie dress"
+   },
+   "color": {
+    "ar": "كاكاو",
+    "en": "Cocoa",
+    "hex": "#3a2b26"
+   },
+   "desc": {
+    "ar": "فستان واسع بقلنسوة وأكمام منفوخة وأساور مضلّعة.",
+    "en": "Oversized hoodie dress with balloon sleeves and ribbed cuffs."
+   }
+  },
+  {
+   "slug": "brown-kimono",
+   "cat": "outerwear",
+   "price": 1350,
+   "fit": "relaxed",
+   "sizes": [
+    "S/M",
+    "L/XL"
+   ],
+   "look": "beige",
+   "crop": [
+    45,
+    50,
+    0.9
+   ],
+   "name": {
+    "ar": "كيمونو بنّي داكن",
+    "en": "Dark brown kimono"
+   },
+   "color": {
+    "ar": "بنّي داكن",
+    "en": "Dark brown",
+    "hex": "#3d2f26"
+   },
+   "desc": {
+    "ar": "كيمونو طويل مفتوح بأكمام واسعة.",
+    "en": "Long open kimono with wide sleeves."
+   }
+  },
+  {
+   "slug": "black-wide-trousers",
+   "cat": "pants",
+   "price": 750,
+   "fit": "pants",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "beige",
+   "crop": [
+    58,
+    76,
+    0.46
+   ],
+   "name": {
+    "ar": "بنطال أسود واسع",
+    "en": "Black wide-leg trousers"
+   },
+   "color": {
+    "ar": "أسود",
+    "en": "Black",
+    "hex": "#161616"
+   },
+   "desc": {
+    "ar": "بنطال واسع ومريح.",
+    "en": "Comfortable wide-leg trousers."
+   }
+  },
+  {
+   "slug": "charcoal-long-coat",
+   "cat": "outerwear",
+   "price": 2200,
+   "fit": "relaxed",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "char",
+   "crop": [
+    46,
+    50,
+    0.95
+   ],
+   "name": {
+    "ar": "معطف فحمي طويل",
+    "en": "Charcoal long coat"
+   },
+   "color": {
+    "ar": "فحمي",
+    "en": "Charcoal",
+    "hex": "#4a4745"
+   },
+   "desc": {
+    "ar": "معطف طويل بياقة قميص وأكمام واسعة.",
+    "en": "Long coat with a shirt collar and wide sleeves."
+   }
+  },
+  {
+   "slug": "cream-wide-skirt",
+   "cat": "skirts",
+   "price": 820,
+   "fit": "skirt",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "char",
+   "crop": [
+    52,
+    66,
+    0.55
+   ],
+   "name": {
+    "ar": "تنورة واسعة بلون كريمي",
+    "en": "Cream flared skirt"
+   },
+   "color": {
+    "ar": "كريمي",
+    "en": "Cream",
+    "hex": "#ece4d6"
+   },
+   "desc": {
+    "ar": "تنورة طويلة واسعة بخصر مرتفع.",
+    "en": "High-waisted flared maxi skirt."
+   }
+  },
+  {
+   "slug": "cream-trench-coat",
+   "cat": "outerwear",
+   "price": 2400,
+   "fit": "relaxed",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "trench",
+   "crop": [
+    55,
+    48,
+    0.95
+   ],
+   "name": {
+    "ar": "معطف ترنش كريمي بحواف سوداء",
+    "en": "Cream trench with black piping"
+   },
+   "color": {
+    "ar": "كريمي",
+    "en": "Cream",
+    "hex": "#ece3d2"
+   },
+   "desc": {
+    "ar": "معطف ترنش طويل بياقة وأزرار ذهبية وحواف سوداء.",
+    "en": "Long trench with lapels, gold buttons and black piping."
+   }
+  },
+  {
+   "slug": "black-fitted-top",
+   "cat": "tops",
+   "price": 450,
+   "fit": "fitted",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "trench",
+   "crop": [
+    48,
+    26,
+    0.3
+   ],
+   "name": {
+    "ar": "توب أسود بأكمام طويلة",
+    "en": "Black long-sleeve top"
+   },
+   "color": {
+    "ar": "أسود",
+    "en": "Black",
+    "hex": "#141414"
+   },
+   "desc": {
+    "ar": "توب أساسي بأكمام طويلة.",
+    "en": "A basic long-sleeve top."
+   }
+  },
+  {
+   "slug": "cream-pleated-maxi",
+   "cat": "skirts",
+   "price": 880,
+   "fit": "skirt",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "trench",
+   "crop": [
+    50,
+    63,
+    0.6
+   ],
+   "name": {
+    "ar": "تنورة كريمية بطيّات",
+    "en": "Cream box-pleat maxi skirt"
+   },
+   "color": {
+    "ar": "كريمي",
+    "en": "Cream",
+    "hex": "#ece4d6"
+   },
+   "desc": {
+    "ar": "تنورة طويلة بطيّات عريضة وخصر مرتفع.",
+    "en": "Maxi skirt with wide box pleats and a high waist."
+   }
+  },
+  {
+   "slug": "beige-long-coat",
+   "cat": "outerwear",
+   "price": 2300,
+   "fit": "relaxed",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "camel",
+   "crop": [
+    48,
+    50,
+    0.95
+   ],
+   "name": {
+    "ar": "معطف بيج طويل",
+    "en": "Beige long coat"
+   },
+   "color": {
+    "ar": "بيج",
+    "en": "Beige",
+    "hex": "#e3d6c2"
+   },
+   "desc": {
+    "ar": "معطف طويل بياقة مفتوحة.",
+    "en": "Long coat with open lapels."
+   }
+  },
+  {
+   "slug": "cream-polo-knit",
+   "cat": "tops",
+   "price": 690,
+   "fit": "fitted",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "camel",
+   "crop": [
+    50,
+    28,
+    0.3
+   ],
+   "name": {
+    "ar": "بلوزة بولو كريمية",
+    "en": "Cream polo knit"
+   },
+   "color": {
+    "ar": "كريمي",
+    "en": "Cream",
+    "hex": "#ede3d1"
+   },
+   "desc": {
+    "ar": "بلوزة محبوكة بياقة بولو وزرّين.",
+    "en": "Knit top with a two-button polo collar."
+   }
+  },
+  {
+   "slug": "brown-pleated-skirt",
+   "cat": "skirts",
+   "price": 790,
+   "fit": "skirt",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "camel",
+   "crop": [
+    50,
+    68,
+    0.5
+   ],
+   "name": {
+    "ar": "تنورة بليسيه بنّية",
+    "en": "Brown pleated skirt"
+   },
+   "color": {
+    "ar": "بنّي",
+    "en": "Brown",
+    "hex": "#4a3a30"
+   },
+   "desc": {
+    "ar": "تنورة بليسيه طويلة بلون بنّي داكن.",
+    "en": "Long pleated skirt in deep brown."
+   }
+  },
+  {
+   "slug": "rope-tassel-belt",
+   "cat": "accessories",
+   "price": 250,
+   "fit": "onesize",
+   "sizes": [
+    "One size"
+   ],
+   "look": "camel",
+   "crop": [
+    58,
+    48,
+    0.24
+   ],
+   "name": {
+    "ar": "حزام مجدول بشرّابات",
+    "en": "Braided tassel belt"
+   },
+   "color": {
+    "ar": "بيج",
+    "en": "Beige",
+    "hex": "#c9b89c"
+   },
+   "desc": {
+    "ar": "حزام مجدول بشرّابات وحلية معلّقة.",
+    "en": "Braided belt with tassels and a charm."
+   }
+  },
+  {
+   "slug": "blue-stripe-shirt",
+   "cat": "tops",
+   "price": 780,
+   "fit": "oversized",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "stripe",
+   "crop": [
+    50,
+    34,
+    0.42
+   ],
+   "name": {
+    "ar": "قميص أزرق مخطّط",
+    "en": "Blue striped shirt"
+   },
+   "color": {
+    "ar": "أزرق فاتح",
+    "en": "Light blue",
+    "hex": "#a9bfdc"
+   },
+   "desc": {
+    "ar": "قميص واسع مخطّط، يُلبس مفتوحًا أو مغلقًا.",
+    "en": "Oversized striped shirt, worn open or buttoned."
+   }
+  },
+  {
+   "slug": "white-basic-top",
+   "cat": "tops",
+   "price": 390,
+   "fit": "fitted",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "stripe",
+   "crop": [
+    47,
+    28,
+    0.28
+   ],
+   "name": {
+    "ar": "توب أبيض أساسي",
+    "en": "White basic top"
+   },
+   "color": {
+    "ar": "أبيض",
+    "en": "White",
+    "hex": "#f6f5f1"
+   },
+   "desc": {
+    "ar": "توب أبيض بسيط يُلبس تحت أي قميص أو معطف.",
+    "en": "A plain white top for layering."
+   }
+  },
+  {
+   "slug": "white-tiered-skirt",
+   "cat": "skirts",
+   "price": 850,
+   "fit": "skirt",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "stripe",
+   "crop": [
+    45,
+    70,
+    0.55
+   ],
+   "name": {
+    "ar": "تنورة بيضاء بطبقات",
+    "en": "White tiered skirt"
+   },
+   "color": {
+    "ar": "أبيض",
+    "en": "White",
+    "hex": "#f7f6f2"
+   },
+   "desc": {
+    "ar": "تنورة طويلة بطبقات وكشكشة خفيفة.",
+    "en": "Tiered maxi skirt with soft gathers."
+   }
+  },
+  {
+   "slug": "denim-maxi-dress",
+   "cat": "dresses",
+   "price": 1300,
+   "fit": "relaxed",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "denim",
+   "crop": [
+    48,
+    52,
+    0.95
+   ],
+   "name": {
+    "ar": "فستان دنيم واسع",
+    "en": "Denim maxi dress"
+   },
+   "color": {
+    "ar": "أزرق دنيم",
+    "en": "Denim blue",
+    "hex": "#2f4a72"
+   },
+   "desc": {
+    "ar": "فستان دنيم طويل بقصّة واسعة وأكمام واسعة.",
+    "en": "Long relaxed denim dress with wide sleeves."
+   }
+  },
+  {
+   "slug": "black-jersey-hijab",
+   "cat": "hijabs",
+   "price": 220,
+   "fit": "onesize",
+   "sizes": [
+    "One size"
+   ],
+   "look": "cream",
+   "crop": [
+    50,
+    13,
+    0.26
+   ],
+   "name": {
+    "ar": "حجاب جيرسيه أسود",
+    "en": "Black jersey hijab"
+   },
+   "color": {
+    "ar": "أسود",
+    "en": "Black",
+    "hex": "#151515"
+   },
+   "desc": {
+    "ar": "حجاب جيرسيه للاستخدام اليومي.",
+    "en": "Everyday jersey hijab."
+   }
+  },
+  {
+   "slug": "grey-hijab",
+   "cat": "hijabs",
+   "price": 240,
+   "fit": "onesize",
+   "sizes": [
+    "One size"
+   ],
+   "look": "char",
+   "crop": [
+    46,
+    13,
+    0.26
+   ],
+   "name": {
+    "ar": "حجاب رمادي",
+    "en": "Grey hijab"
+   },
+   "color": {
+    "ar": "رمادي",
+    "en": "Grey",
+    "hex": "#5d5a57"
+   },
+   "desc": {
+    "ar": "حجاب رمادي بلفّة واسعة.",
+    "en": "Grey hijab with a generous drape."
+   }
+  },
+  {
+   "slug": "beige-hijab",
+   "cat": "hijabs",
+   "price": 240,
+   "fit": "onesize",
+   "sizes": [
+    "One size"
+   ],
+   "look": "camel",
+   "crop": [
+    50,
+    13,
+    0.26
+   ],
+   "name": {
+    "ar": "حجاب بيج",
+    "en": "Beige hijab"
+   },
+   "color": {
+    "ar": "بيج",
+    "en": "Beige",
+    "hex": "#e0d3be"
+   },
+   "desc": {
+    "ar": "حجاب بيج فاتح يضفي إشراقة على الوجه.",
+    "en": "Light beige hijab that brightens the face."
+   }
+  },
+  {
+   "slug": "white-hijab",
+   "cat": "hijabs",
+   "price": 220,
+   "fit": "onesize",
+   "sizes": [
+    "One size"
+   ],
+   "look": "stripe",
+   "crop": [
+    50,
+    13,
+    0.26
+   ],
+   "name": {
+    "ar": "حجاب أبيض",
+    "en": "White hijab"
+   },
+   "color": {
+    "ar": "أبيض",
+    "en": "White",
+    "hex": "#f4f3ef"
+   },
+   "desc": {
+    "ar": "حجاب أبيض خفيف للصيف.",
+    "en": "Light white hijab for summer."
+   }
+  },
+  {
+   "slug": "brown-hijab",
+   "cat": "hijabs",
+   "price": 240,
+   "fit": "onesize",
+   "sizes": [
+    "One size"
+   ],
+   "look": "denim",
+   "crop": [
+    46,
+    13,
+    0.26
+   ],
+   "name": {
+    "ar": "حجاب بنّي",
+    "en": "Brown hijab"
+   },
+   "color": {
+    "ar": "بنّي",
+    "en": "Brown",
+    "hex": "#7a5640"
+   },
+   "desc": {
+    "ar": "حجاب بنّي دافئ.",
+    "en": "Warm brown hijab."
+   }
+  },
+  {
+   "slug": "black-cap",
+   "cat": "accessories",
+   "price": 340,
+   "fit": "onesize",
+   "sizes": [
+    "One size"
+   ],
+   "look": "grey",
+   "crop": [
+    52,
+    10,
+    0.2
+   ],
+   "name": {
+    "ar": "قبعة سوداء",
+    "en": "Black cap"
+   },
+   "color": {
+    "ar": "أسود",
+    "en": "Black",
+    "hex": "#141414"
+   },
+   "desc": {
+    "ar": "قبعة سوداء تُلبس فوق الحجاب.",
+    "en": "Black cap worn over the hijab."
+   }
+  },
+  {
+   "slug": "black-shoulder-bag",
+   "cat": "accessories",
+   "price": 650,
+   "fit": "onesize",
+   "sizes": [
+    "One size"
+   ],
+   "look": "char",
+   "crop": [
+    27,
+    43,
+    0.22
+   ],
+   "name": {
+    "ar": "حقيبة كتف سوداء",
+    "en": "Black shoulder bag"
+   },
+   "color": {
+    "ar": "أسود",
+    "en": "Black",
+    "hex": "#151515"
+   },
+   "desc": {
+    "ar": "حقيبة كتف بحزام طويل.",
+    "en": "Shoulder bag with a long strap."
+   }
+  },
+  {
+   "slug": "black-top-handle-bag",
+   "cat": "accessories",
+   "price": 750,
+   "fit": "onesize",
+   "sizes": [
+    "One size"
+   ],
+   "look": "trench",
+   "crop": [
+    27,
+    39,
+    0.2
+   ],
+   "name": {
+    "ar": "حقيبة يد سوداء",
+    "en": "Black top-handle bag"
+   },
+   "color": {
+    "ar": "أسود",
+    "en": "Black",
+    "hex": "#151515"
+   },
+   "desc": {
+    "ar": "حقيبة يد صغيرة بقفل.",
+    "en": "Small top-handle bag with a flap."
+   }
+  },
+  {
+   "slug": "beige-crossbody-bag",
+   "cat": "accessories",
+   "price": 620,
+   "fit": "onesize",
+   "sizes": [
+    "One size"
+   ],
+   "look": "camel",
+   "crop": [
+    27,
+    60,
+    0.22
+   ],
+   "name": {
+    "ar": "حقيبة بيج كروس",
+    "en": "Beige crossbody bag"
+   },
+   "color": {
+    "ar": "بيج",
+    "en": "Beige",
+    "hex": "#e8dfd0"
+   },
+   "desc": {
+    "ar": "حقيبة صغيرة بمقبض وحزام.",
+    "en": "Small bag with a handle and strap."
+   }
+  },
+  {
+   "slug": "canvas-tote",
+   "cat": "accessories",
+   "price": 380,
+   "fit": "onesize",
+   "sizes": [
+    "One size"
+   ],
+   "look": "stripe",
+   "crop": [
+    68,
+    65,
+    0.28
+   ],
+   "name": {
+    "ar": "حقيبة قماشية",
+    "en": "Canvas tote"
+   },
+   "color": {
+    "ar": "كريمي",
+    "en": "Natural",
+    "hex": "#e6dccb"
+   },
+   "desc": {
+    "ar": "حقيبة قماشية واسعة للجامعة والمشاوير.",
+    "en": "Roomy canvas tote for campus and errands."
+   }
+  },
+  {
+   "slug": "black-backpack",
+   "cat": "accessories",
+   "price": 700,
+   "fit": "onesize",
+   "sizes": [
+    "One size"
+   ],
+   "look": "grey",
+   "crop": [
+    74,
+    40,
+    0.4
+   ],
+   "name": {
+    "ar": "حقيبة ظهر سوداء",
+    "en": "Black backpack"
+   },
+   "color": {
+    "ar": "أسود",
+    "en": "Black",
+    "hex": "#2a2626"
+   },
+   "desc": {
+    "ar": "حقيبة ظهر بسيطة.",
+    "en": "A simple backpack."
+   }
+  }
+ ],
+ "looks": [
+  {
+   "id": "navy",
+   "video": "navy.mp4",
+   "cats": [
+    "uni",
+    "winter"
+   ],
+   "name": {
+    "ar": "كحلي للجامعة",
+    "en": "Campus Navy"
+   },
+   "why": {
+    "ar": "كحلي من الأعلى إلى الأسفل مع الأسود؛ تدرّج اللون الواحد يُطيل الإطلالة، والكشكشة أسفل التوب تمنحها حركة.",
+    "en": "Navy head to toe with black. Tone-on-tone lengthens the figure, and the gathered hem adds movement."
+   },
+   "pieces": [
+    [
+     "black-jersey-hijab",
+     57,
+     14
+    ],
+    [
+     "navy-balloon-top",
+     62,
+     30
+    ],
+    [
+     "navy-maxi-skirt",
+     48,
+     70
+    ],
+    [
+     {
+      "ar": "حذاء طويل أسود",
+      "en": "Black boots"
+     },
+     57,
+     95
+    ]
+   ]
+  },
+  {
+   "id": "grey",
+   "cats": [
+    "out",
+    "uni"
+   ],
+   "name": {
+    "ar": "رمادي على أسود",
+    "en": "Grey Layers"
+   },
+   "why": {
+    "ar": "الرمادي الفاتح فوق الأسود يصنع طبقات واضحة، والقبعة والحقيبة تمنحانه طابعًا عصريًا.",
+    "en": "Light grey over black builds clear layers; the cap and backpack make it street."
+   },
+   "pieces": [
+    [
+     "black-cap",
+     52,
+     6
+    ],
+    [
+     "black-jersey-hijab",
+     52,
+     19
+    ],
+    [
+     "grey-open-abaya",
+     63,
+     46
+    ],
+    [
+     "black-inner-dress",
+     50,
+     74
+    ],
+    [
+     "black-backpack",
+     79,
+     34
+    ],
+    [
+     {
+      "ar": "حذاء رياضي أبيض",
+      "en": "White sneakers"
+     },
+     35,
+     97
+    ]
+   ]
+  },
+  {
+   "id": "cocoa",
+   "video": "cocoa.mp4",
+   "cats": [
+    "winter",
+    "out"
+   ],
+   "name": {
+    "ar": "فستان بقلنسوة بلون الكاكاو",
+    "en": "Cocoa Hoodie"
+   },
+   "why": {
+    "ar": "قطعة واحدة بلون دافئ، والأبيض في الحذاء يضفي على الإطلالة إشراقة.",
+    "en": "One warm piece; white sneakers lighten it."
+   },
+   "pieces": [
+    [
+     "black-jersey-hijab",
+     66,
+     14
+    ],
+    [
+     "cocoa-hoodie-dress",
+     58,
+     48
+    ],
+    [
+     {
+      "ar": "حذاء رياضي أبيض",
+      "en": "White sneakers"
+     },
+     60,
+     95
+    ]
+   ]
+  },
+  {
+   "id": "cream",
+   "cats": [
+    "classic"
+   ],
+   "name": {
+    "ar": "كريمي وبليسيه",
+    "en": "Soft Cream"
+   },
+   "why": {
+    "ar": "الكريمي مع الأسود تباين كلاسيكي، والبليسيه يتحرك مع الخطوات.",
+    "en": "Cream with black is a classic contrast; the pleats move as you walk."
+   },
+   "pieces": [
+    [
+     "black-jersey-hijab",
+     57,
+     14
+    ],
+    [
+     "cream-oversized-sweater",
+     60,
+     30
+    ],
+    [
+     "black-pleated-skirt",
+     48,
+     68
+    ],
+    [
+     {
+      "ar": "حذاء طويل أسود",
+      "en": "Black boots"
+     },
+     57,
+     95
+    ]
+   ]
+  },
+  {
+   "id": "beige",
+   "cats": [
+    "out",
+    "classic"
+   ],
+   "name": {
+    "ar": "بيج وبنّي",
+    "en": "Beige & Brown"
+   },
+   "why": {
+    "ar": "البيج قرب الوجه يضفي إشراقة، والبنّي والأسود في الأسفل يمنحان الإطلالة توازنًا.",
+    "en": "Beige near the face brightens; brown and black below ground the look."
+   },
+   "pieces": [
+    [
+     "beige-hijab",
+     55,
+     13
+    ],
+    [
+     "brown-kimono",
+     38,
+     45
+    ],
+    [
+     "black-wide-trousers",
+     60,
+     76
+    ],
+    [
+     {
+      "ar": "حذاء رياضي أبيض",
+      "en": "White sneakers"
+     },
+     48,
+     96
+    ]
+   ]
+  },
+  {
+   "id": "char",
+   "cats": [
+    "out",
+    "winter"
+   ],
+   "name": {
+    "ar": "معطف فحمي",
+    "en": "Charcoal Coat"
+   },
+   "why": {
+    "ar": "معطف فحمي فوق تنورة كريمية؛ اللون الفاتح في المنتصف يُطيل الإطلالة، والحجاب الرمادي من عائلة لون المعطف نفسها.",
+    "en": "A charcoal coat over a cream skirt: the light centre lengthens the figure, and the grey hijab echoes the coat."
+   },
+   "pieces": [
+    [
+     "grey-hijab",
+     51,
+     14
+    ],
+    [
+     "charcoal-long-coat",
+     30,
+     55
+    ],
+    [
+     "cream-wide-skirt",
+     53,
+     60
+    ],
+    [
+     "black-shoulder-bag",
+     26,
+     44
+    ],
+    [
+     {
+      "ar": "حذاء رياضي أبيض",
+      "en": "White sneakers"
+     },
+     39,
+     93
+    ]
+   ]
+  },
+  {
+   "id": "trench",
+   "cats": [
+    "classic",
+    "winter"
+   ],
+   "name": {
+    "ar": "ترنش كريمي",
+    "en": "Cream Trench"
+   },
+   "why": {
+    "ar": "كريمي بحواف سوداء مع توب وحجاب أسودين؛ تباين أنيق، والحذاء الكريمي يُكمل لون التنورة.",
+    "en": "Cream with black piping and a black top and hijab: a clean contrast, with cream boots continuing the skirt."
+   },
+   "pieces": [
+    [
+     "black-jersey-hijab",
+     50,
+     16
+    ],
+    [
+     "black-fitted-top",
+     49,
+     24
+    ],
+    [
+     "cream-trench-coat",
+     72,
+     43
+    ],
+    [
+     "cream-pleated-maxi",
+     51,
+     63
+    ],
+    [
+     "black-top-handle-bag",
+     26,
+     39
+    ],
+    [
+     {
+      "ar": "حذاء طويل كريمي",
+      "en": "Cream boots"
+     },
+     71,
+     93
+    ]
+   ]
+  },
+  {
+   "id": "camel",
+   "cats": [
+    "classic",
+    "out"
+   ],
+   "name": {
+    "ar": "بيج وبليسيه بنّي",
+    "en": "Camel & Cocoa"
+   },
+   "why": {
+    "ar": "درجات البيج من الحجاب إلى المعطف، والبنّي الداكن في التنورة يمنح الإطلالة ثباتًا، والحزام المجدول يضيف لمسة مميزة.",
+    "en": "Beige from hijab to coat, a deep brown skirt to anchor it, and a braided belt for detail."
+   },
+   "pieces": [
+    [
+     "beige-hijab",
+     57,
+     16
+    ],
+    [
+     "cream-polo-knit",
+     50,
+     27
+    ],
+    [
+     "beige-long-coat",
+     31,
+     50
+    ],
+    [
+     "brown-pleated-skirt",
+     50,
+     72
+    ],
+    [
+     "rope-tassel-belt",
+     60,
+     45
+    ],
+    [
+     "beige-crossbody-bag",
+     26,
+     62
+    ],
+    [
+     {
+      "ar": "حذاء رياضي أبيض",
+      "en": "White sneakers"
+     },
+     51,
+     94
+    ]
+   ]
+  },
+  {
+   "id": "stripe",
+   "cats": [
+    "uni",
+    "summer"
+   ],
+   "name": {
+    "ar": "قميص مخطّط",
+    "en": "Blue Stripe"
+   },
+   "why": {
+    "ar": "أزرق فاتح مخطّط فوق الأبيض؛ إطلالة صيفية منعشة، والحقيبة القماشية تمنحها طابعًا عفويًا.",
+    "en": "Light blue stripes over white: a fresh summer look; the canvas tote keeps it casual."
+   },
+   "pieces": [
+    [
+     "white-hijab",
+     56,
+     15
+    ],
+    [
+     "blue-stripe-shirt",
+     28,
+     38
+    ],
+    [
+     "white-basic-top",
+     47,
+     27
+    ],
+    [
+     "white-tiered-skirt",
+     39,
+     72
+    ],
+    [
+     "canvas-tote",
+     69,
+     67
+    ],
+    [
+     {
+      "ar": "حذاء رياضي أبيض",
+      "en": "White sneakers"
+     },
+     43,
+     95
+    ]
+   ]
+  },
+  {
+   "id": "denim",
+   "cats": [
+    "uni",
+    "out",
+    "summer"
+   ],
+   "name": {
+    "ar": "فستان دنيم",
+    "en": "Denim Dress"
+   },
+   "why": {
+    "ar": "فستان دنيم بقصّة واسعة، والحجاب البنّي الدافئ يكسر برودة الأزرق، والحقيبة الفاتحة تضفي عليه إشراقة.",
+    "en": "A relaxed denim dress; the warm brown hijab softens the blue and the light tote brightens it."
+   },
+   "pieces": [
+    [
+     "brown-hijab",
+     44,
+     12
+    ],
+    [
+     "denim-maxi-dress",
+     45,
+     58
+    ],
+    [
+     "canvas-tote",
+     68,
+     40
+    ],
+    [
+     {
+      "ar": "حذاء رياضي أبيض بخطوط سوداء",
+      "en": "White sneakers with black stripes"
+     },
+     51,
+     93
+    ]
+   ]
+  }
+ ],
+ "mix": {
+  "note": "navy and cream share one pose, so their tops and skirts combine",
+  "tops": [
+   [
+    "navy",
+    "navy-balloon-top"
+   ],
+   [
+    "cream",
+    "cream-oversized-sweater"
+   ]
+  ],
+  "bottoms": [
+   [
+    "maxi",
+    "navy-maxi-skirt"
+   ],
+   [
+    "pleat",
+    "black-pleated-skirt"
+   ]
+  ],
+  "keys": {
+   "navy|maxi": "navy",
+   "cream|pleat": "cream",
+   "navy|pleat": "mix_np",
+   "cream|maxi": "mix_cm"
+  }
+ },
+ "shipping": {
+  "freeOver": 2500,
+  "zones": [
+   {
+    "id": "cairo-giza",
+    "fee": 60,
+    "days": "2-3",
+    "ar": "القاهرة والجيزة",
+    "en": "Cairo & Giza"
+   },
+   {
+    "id": "alex-delta",
+    "fee": 75,
+    "days": "3-4",
+    "ar": "الإسكندرية والدلتا",
+    "en": "Alexandria & Delta"
+   },
+   {
+    "id": "canal-suez",
+    "fee": 75,
+    "days": "3-4",
+    "ar": "القناة والسويس",
+    "en": "Canal & Suez"
+   },
+   {
+    "id": "upper-egypt",
+    "fee": 90,
+    "days": "4-6",
+    "ar": "الصعيد",
+    "en": "Upper Egypt"
+   },
+   {
+    "id": "remote",
+    "fee": 110,
+    "days": "5-7",
+    "ar": "المحافظات الحدودية",
+    "en": "Frontier governorates"
+   }
+  ]
+ },
+ "bundleDiscount": 0.1,
+ "coupons": [
+  {
+   "code": "WELCOME10",
+   "kind": "percent",
+   "value": 10,
+   "min_subtotal": 0,
+   "max_uses": null,
+   "once_per_phone": true,
+   "note": "First order 10% off"
+  },
+  {
+   "code": "WD200",
+   "kind": "fixed",
+   "value": 200,
+   "min_subtotal": 1500,
+   "max_uses": 100,
+   "once_per_phone": true,
+   "note": "200 EGP off orders from 1500"
+  },
+  {
+   "code": "FREESHIP",
+   "kind": "free_shipping",
+   "value": 0,
+   "min_subtotal": 1000,
+   "max_uses": null,
+   "once_per_phone": false,
+   "note": "Free shipping from 1000"
+  }
+ ]
+}

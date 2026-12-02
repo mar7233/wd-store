@@ -1,0 +1,62 @@
+# Supabase project settings (used by the CLI: `supabase config push` / local dev).
+project_id = "wd-store"
+
+[api]
+max_rows = 500
+
+[db]
+major_version = 15
+
+[auth]
+site_url = "https://your-domain.com"
+additional_redirect_urls = ["https://your-domain.com"]
+jwt_expiry = 3600                       # access tokens live 1 hour
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+minimum_password_length = 8
+password_requirements = "letters_digits"
+
+[auth.rate_limit]                       # per IP, per 5 minutes unless noted (brute-force protection)
+email_sent = 4                          # per hour
+sign_in_sign_ups = 20
+token_verifications = 20
+token_refresh = 150
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true             # accounts must confirm their email
+double_confirm_changes = true
+secure_password_change = true
+max_frequency = "1m0s"
+otp_length = 6
+otp_expiry = 3600                       # email links expire after 1 hour and work once
+
+[auth.mfa]
+max_enrolled_factors = 5
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+# Pro plan: end idle sessions and cap session length
+# [auth.sessions]
+# timebox = "720h"
+# inactivity_timeout = "168h"
+
+# Recommended: bot protection on sign-up / sign-in (Cloudflare Turnstile or hCaptcha)
+# [auth.captcha]
+# enabled = true
+# provider = "turnstile"
+# secret = "env(TURNSTILE_SECRET)"
+
+[storage]
+file_size_limit = "2MiB"
+
+[functions.paymob-webhook]
+verify_jwt = false                      # Paymob signs with HMAC instead
+[functions.notify-whatsapp]
+verify_jwt = false                      # called by the database trigger; trusts only the event id
+[functions.assistant]
+verify_jwt = false
+[functions.paymob-intention]
+verify_jwt = false
