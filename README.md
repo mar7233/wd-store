@@ -6,7 +6,6 @@
 
 **A full-stack modest-fashion store where an illustrated character, Mariam, models every look.**
 <br>
-متجر ملابس محتشمة مبني حول شخصية مرسومة اسمها **مريم**، ترتدي كل إطلالة في المتجر.
 
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/Vanilla_JS-F7DF1E?logo=javascript&logoColor=black)
