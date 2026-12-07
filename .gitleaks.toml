@@ -1,0 +1,7 @@
+# Secret scanning rules for the CI (gitleaks): the default rules, plus one allowlisted value.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Supabase publishable keys are public by design: they ship in the browser bundle, and the database is protected by Row Level Security. Secret keys (sb_secret_..., service_role) are never allowlisted."
+regexes = ['''sb_publishable_[A-Za-z0-9_-]+''']
