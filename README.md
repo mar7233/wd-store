@@ -6,7 +6,6 @@
 
 **A full-stack modest-fashion store where an illustrated character, Mariam, models every look.**
 <br>
-متجر ملابس محتشمة مبني حول شخصية مرسومة اسمها **مريم**، ترتدي كل إطلالة في المتجر.
 
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/Vanilla_JS-F7DF1E?logo=javascript&logoColor=black)
@@ -18,7 +17,11 @@
 
 <a href="docs/wd-demo.mp4"><img src="docs/preview.gif" alt="WD studio preview" width="760"></a>
 
-**▶ [Watch the full 90-second demo](docs/wd-demo.mp4)**
+
+
+https://github.com/user-attachments/assets/851b37ec-3b94-434b-8f6f-4fbbca283dc8
+
+
 
 </div>
 
