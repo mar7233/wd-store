@@ -94,6 +94,37 @@ begin
   exception when others then insert into _t(area,check_name,result,detail) values ('customer','unknown item rejected','PASS',sqlerrm); end;
 end $$;
 
+-- ---------- 2b) the AI agent: the customer only reaches their own data and approves their own actions ----------
+reset role;
+insert into agent_actions (id, user_id, kind, params, summary_ar, summary_en)
+select '33333333-3333-4333-8333-333333333333', '11111111-1111-4111-8111-111111111111', 'cancel_order',
+       jsonb_build_object('order_id', id), 'x', 'x' from orders order by created_at limit 1;
+insert into agent_memory (user_id, key, value) values ('11111111-1111-4111-8111-111111111111', 'size', 'M');
+select set_config('request.jwt.claims', '{"role":"anon"}', true);
+select set_config('request.jwt.claim.sub', '', true);
+set role anon;
+do $$ declare n int; begin
+  begin perform approve_agent_action('33333333-3333-4333-8333-333333333333'); insert into _t(area,check_name,result) values ('agent','visitor approves an agent action','FAIL'); exception when others then insert into _t(area,check_name,result,detail) values ('agent','visitor approves an agent action','PASS',sqlerrm); end;
+  begin select count(*) into n from agent_memory; insert into _t(area,check_name,result,detail) values ('agent','visitor reads assistant memory', case when n = 0 then 'PASS' else 'FAIL' end, n||' rows'); exception when others then insert into _t(area,check_name,result,detail) values ('agent','visitor reads assistant memory','PASS',sqlerrm); end;
+  begin select count(*) into n from agent_traces; insert into _t(area,check_name,result,detail) values ('agent','visitor reads traces', case when n = 0 then 'PASS' else 'FAIL' end, n||' rows'); exception when others then insert into _t(area,check_name,result,detail) values ('agent','visitor reads traces','PASS',sqlerrm); end;
+end $$;
+reset role;
+insert into auth.users (id, email) values ('44444444-4444-4444-8444-444444444444', 'other-customer@example.com');
+select set_config('request.jwt.claim.sub', '44444444-4444-4444-8444-444444444444', true);
+select set_config('request.jwt.claims', '{"sub":"44444444-4444-4444-8444-444444444444","role":"authenticated","aal":"aal1"}', true);
+set role authenticated;
+do $$ declare n int; begin
+  begin perform approve_agent_action('33333333-3333-4333-8333-333333333333'); insert into _t(area,check_name,result) values ('agent','approve another customer''s action','FAIL'); exception when others then insert into _t(area,check_name,result,detail) values ('agent','approve another customer''s action','PASS',sqlerrm); end;
+  select count(*) into n from agent_memory;
+  insert into _t(area,check_name,result,detail) values ('agent','read another customer''s memory', case when n = 0 then 'PASS' else 'FAIL' end, n||' rows');
+  select count(*) into n from agent_actions;
+  insert into _t(area,check_name,result,detail) values ('agent','read another customer''s actions', case when n = 0 then 'PASS' else 'FAIL' end, n||' rows');
+  begin perform admin_decide_return(gen_random_uuid(), true, null); insert into _t(area,check_name,result) values ('agent','customer decides a return request','FAIL'); exception when others then insert into _t(area,check_name,result,detail) values ('agent','customer decides a return request','PASS',sqlerrm); end;
+  begin perform start_eval_run(); insert into _t(area,check_name,result) values ('agent','customer starts an eval run','FAIL'); exception when others then insert into _t(area,check_name,result,detail) values ('agent','customer starts an eval run','PASS',sqlerrm); end;
+  begin perform kb_text_search('return', 'en'); insert into _t(area,check_name,result) values ('agent','customer calls the internal KB search','FAIL'); exception when others then insert into _t(area,check_name,result,detail) values ('agent','customer calls the internal KB search','PASS',sqlerrm); end;
+  begin select count(*) into n from settings where key = 'eval_token'; insert into _t(area,check_name,result,detail) values ('agent','customer reads the eval token', case when n = 0 then 'PASS' else 'FAIL' end, n||' rows'); exception when others then insert into _t(area,check_name,result,detail) values ('agent','customer reads the eval token','PASS',sqlerrm); end;
+end $$;
+
 -- ---------- 3) admin without two-step verification ----------
 reset role;
 do $$ begin

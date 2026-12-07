@@ -8,7 +8,9 @@ const fmt = (d) => new Date(d).toLocaleString(document.documentElement.lang === 
 
 export function timelineHtml(o) {
   const closed = ['cancelled', 'returned'].includes(o.status);
-  const flow = o.status === 'pending_payment' ? ['pending_payment', ...FLOW] : FLOW;
+  // card orders start awaiting payment, cash-on-delivery orders start awaiting the store's confirmation
+  const awaiting = o.status === 'awaiting_confirmation' || (o.events || []).some((e) => e.status === 'awaiting_confirmation');
+  const flow = o.status === 'pending_payment' ? ['pending_payment', ...FLOW] : awaiting ? ['awaiting_confirmation', ...FLOW] : FLOW;
   const reached = flow.indexOf(o.status);
   const at = (s) => (o.events || []).filter((e) => e.status === s).pop();
   let steps = flow.map((s, i) => ({ s, cls: closed ? (at(s) ? 'done' : '') : i < reached ? 'done' : i === reached ? (s === 'delivered' ? 'done' : 'now') : '', ev: at(s) }));

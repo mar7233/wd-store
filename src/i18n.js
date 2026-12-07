@@ -1,6 +1,21 @@
 // Arabic / English strings. t('key', {param}) with {param} placeholders.
 const dict = {
   ar: {
+    // ---- agent ----
+    acc_assistant: 'مساعدة ود', ag_needs_ok: 'يحتاج إلى موافقتكِ', ag_confirm: 'تأكيد', ag_reject: 'لا، شكرًا', ag_working: 'جارٍ التنفيذ…',
+    ag_done_cancel: 'أُلغي الطلب {n} وأُعيدت القطع إلى المخزون ✓', ag_done_return: 'أُرسل طلبكِ إلى فريق ود للمراجعة، وسنردّ خلال يومي عمل ✓',
+    ag_rejected: 'لم يُنفَّذ أي شيء.', ag_err_TOO_LATE: 'لا يمكن إلغاء الطلب الآن لأنه بدأ تجهيزه.', ag_err_NOT_DELIVERED: 'لم يُسلَّم هذا الطلب بعد.',
+    ag_err_WINDOW_PASSED: 'انتهت مدة الاستبدال والاسترجاع (١٤ يومًا من التسليم).', ag_err_ALREADY_REQUESTED: 'يوجد طلب مفتوح لهذا الطلب بالفعل.',
+    ag_err_ACTION_EXPIRED: 'انتهت صلاحية هذا الطلب، اطلبيه من المساعدة مرة أخرى.', ag_err_ACTION_CLOSED: 'تمّ التعامل مع هذا الطلب من قبل.',
+    ag_err: 'تعذّر التنفيذ الآن، حاولي مرة أخرى.', ag_signin: 'تسجيل الدخول', ag_add: 'أضيفي إلى الحقيبة', ag_added: 'أُضيفت إلى الحقيبة ✓', ag_source: 'المصدر',
+    mem_title: 'ما تتذكره مساعدة ود', mem_empty: 'لا شيء محفوظ بعد. يمكنكِ أن تطلبي من المساعدة أن تتذكر مقاسكِ أو ألوانكِ المفضلة.', mem_forget: 'حذف',
+    mem_size: 'المقاس', mem_favorite_colors: 'الألوان المفضلة', mem_avoid_colors: 'ألوان لا تفضّلينها', mem_style: 'الأسلوب', mem_occasions: 'المناسبات', mem_notes: 'ملاحظات',
+    req_title: 'طلبات الاستبدال والاسترجاع', req_empty: 'لا توجد طلبات.', req_pending: 'قيد المراجعة', req_approved: 'مقبول', req_rejected: 'مرفوض',
+    req_return: 'استرجاع', req_exchange: 'استبدال', req_note: 'ردّ ود',
+    agent_tab: 'المساعدة الذكية', ag_returns: 'طلبات الاستبدال والاسترجاع', ag_approve: 'قبول', ag_decline: 'رفض', ag_note_ph: 'ملاحظة للعميلة (اختيارية)',
+    ag_traces: 'سجل المحادثات (Tracing)', ag_evals: 'التقييمات (Evals)', ag_run_evals: 'تشغيل التقييمات', ag_running: 'جارٍ التشغيل… حدّثي بعد دقيقة',
+    ag_reindex: 'إعادة فهرسة قاعدة المعرفة', ag_reindexed: 'تمت الفهرسة: {n} مقطع', ag_steps: 'خطوات', ag_tools: 'أدوات', ag_reviewed: 'رُوجعت',
+    ag_changed: 'عُدّلت بعد المراجعة', ag_no_data: 'لا توجد بيانات بعد.', ag_passed: 'نجح {p} من {t}', ag_refresh: 'تحديث', ag_spans: 'الخطوات',
     brand_tag: 'أناقة بسيطة. شخصية واضحة.',
     nav_studio: 'الاستوديو', nav_shop: 'المتجر', nav_looks: 'الإطلالات', nav_track: 'تتبّعي طلبك', nav_account: 'حسابي', nav_admin: 'الإدارة',
     lang_switch: 'English', cart: 'الحقيبة', wishlist: 'المفضّلة', search: 'ابحثي…',
@@ -56,7 +71,7 @@ const dict = {
     // tracking
     track_title: 'تتبّعي طلبك', track_sub: 'أدخلي رقم الطلب ورقم الهاتف الذي طلبتِ به.', order_number: 'رقم الطلب', track_go: 'تتبّع',
     track_none: 'لم نعثر على طلب بهذه البيانات. تأكّدي من الرقمين.', courier: 'شركة الشحن', tracking_no: 'رقم الشحنة', expected: 'التوصيل خلال {d} أيام',
-    st_pending_payment: 'بانتظار الدفع', st_confirmed: 'تم التأكيد', st_preparing: 'قيد التجهيز', st_shipped: 'سُلّم لشركة الشحن', st_out_for_delivery: 'مع مندوب التوصيل', st_delivered: 'تم التسليم',
+    st_pending_payment: 'بانتظار الدفع', st_awaiting_confirmation: 'بانتظار التأكيد', confirm_order: 'تأكيد الطلب', confirm_hint: 'تواصلي مع العميلة لتأكيد الطلب، ثم اضغطي:', st_confirmed: 'تم التأكيد', st_preparing: 'قيد التجهيز', st_shipped: 'سُلّم لشركة الشحن', st_out_for_delivery: 'مع مندوب التوصيل', st_delivered: 'تم التسليم',
     st_cancelled: 'أُلغي', st_returned: 'أُعيد', pay_paid: 'مدفوع', pay_unpaid: 'غير مدفوع بعد', pay_failed: 'فشل الدفع',
     agent_title: 'المساعدة في الطلبات', agent_hint: 'اسألي ود عن طلبك أو مقاسك أو تنسيق إطلالتك.',
     // account
@@ -96,6 +111,21 @@ const dict = {
     footer_help: 'المساعدة', footer_shipping: 'الشحن والاستبدال', footer_contact: 'تواصلي معنا', rights: 'جميع الحقوق محفوظة',
   },
   en: {
+    // ---- agent ----
+    acc_assistant: 'WD assistant', ag_needs_ok: 'Needs your approval', ag_confirm: 'Confirm', ag_reject: 'No thanks', ag_working: 'Working…',
+    ag_done_cancel: 'Order {n} cancelled and items returned to stock ✓', ag_done_return: 'Sent to the WD team for review; we reply within 2 business days ✓',
+    ag_rejected: 'Nothing was changed.', ag_err_TOO_LATE: 'It can no longer be cancelled: it is already being prepared.', ag_err_NOT_DELIVERED: 'This order has not been delivered yet.',
+    ag_err_WINDOW_PASSED: 'The 14-day exchange and return window has passed.', ag_err_ALREADY_REQUESTED: 'There is already an open request for this order.',
+    ag_err_ACTION_EXPIRED: 'This request expired. Ask the assistant again.', ag_err_ACTION_CLOSED: 'This request was already handled.',
+    ag_err: 'Could not do that right now, please try again.', ag_signin: 'Sign in', ag_add: 'Add to bag', ag_added: 'Added to bag ✓', ag_source: 'Source',
+    mem_title: 'What the WD assistant remembers', mem_empty: 'Nothing saved yet. You can ask the assistant to remember your size or favourite colours.', mem_forget: 'Delete',
+    mem_size: 'Size', mem_favorite_colors: 'Favourite colours', mem_avoid_colors: 'Colours to avoid', mem_style: 'Style', mem_occasions: 'Occasions', mem_notes: 'Notes',
+    req_title: 'Return & exchange requests', req_empty: 'No requests.', req_pending: 'Under review', req_approved: 'Approved', req_rejected: 'Declined',
+    req_return: 'Return', req_exchange: 'Exchange', req_note: 'WD reply',
+    agent_tab: 'AI agent', ag_returns: 'Return & exchange requests', ag_approve: 'Approve', ag_decline: 'Decline', ag_note_ph: 'Note to the customer (optional)',
+    ag_traces: 'Conversation traces', ag_evals: 'Evals', ag_run_evals: 'Run evals', ag_running: 'Running… refresh in a minute',
+    ag_reindex: 'Re-index knowledge base', ag_reindexed: 'Indexed {n} chunks', ag_steps: 'steps', ag_tools: 'tools', ag_reviewed: 'reviewed',
+    ag_changed: 'changed by review', ag_no_data: 'No data yet.', ag_passed: '{p} of {t} passed', ag_refresh: 'Refresh', ag_spans: 'Steps',
     brand_tag: 'Simple style. Clear character.',
     nav_studio: 'Studio', nav_shop: 'Shop', nav_looks: 'Looks', nav_track: 'Track order', nav_account: 'Account', nav_admin: 'Admin',
     lang_switch: 'العربية', cart: 'Bag', wishlist: 'Wishlist', search: 'Search…',
@@ -144,7 +174,7 @@ const dict = {
     err_required: 'Please fill in the required fields', err_phone: 'Mobile number must be 11 digits', err_stock: 'A piece sold out before you ordered: {x}', err_generic: 'Something went wrong, please try again.',
     track_title: 'Track your order', track_sub: 'Enter your order number and the mobile number you ordered with.', order_number: 'Order number', track_go: 'Track',
     track_none: "We couldn't find an order with these details. Check both numbers.", courier: 'Courier', tracking_no: 'Tracking number', expected: 'Delivery within {d} days',
-    st_pending_payment: 'Awaiting payment', st_confirmed: 'Confirmed', st_preparing: 'Preparing', st_shipped: 'With the courier', st_out_for_delivery: 'Out for delivery', st_delivered: 'Delivered',
+    st_pending_payment: 'Awaiting payment', st_awaiting_confirmation: 'Awaiting confirmation', confirm_order: 'Confirm order', confirm_hint: 'Contact the customer to confirm the order, then press:', st_confirmed: 'Confirmed', st_preparing: 'Preparing', st_shipped: 'With the courier', st_out_for_delivery: 'Out for delivery', st_delivered: 'Delivered',
     st_cancelled: 'Cancelled', st_returned: 'Returned', pay_paid: 'Paid', pay_unpaid: 'Not paid yet', pay_failed: 'Payment failed',
     agent_title: 'Order help', agent_hint: 'Ask WD about your order, your size or styling.',
     login: 'Sign in', signup: 'Create account', logout: 'Sign out', password: 'Password', have_account: 'I have an account', no_account: "I don't have an account",

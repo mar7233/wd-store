@@ -1,6 +1,6 @@
 // Product page: gallery, sizes with stock, size advisor, add to bag, looks it appears in, complete the look.
 import { t, L, money, sizeLabel } from '../i18n.js';
-import { api, state, looksFor, soldPieces, addToCart, productBySlug, subscribe, CATEGORIES } from '../store.js';
+import { api, state, looksFor, soldPieces, addToCart, productBySlug, subscribe, CATEGORIES, variantById } from '../store.js';
 import { $, $$, esc, toast, productCard, sizeButtons, ICON } from '../ui.js';
 import { openSizeAdvisor, chartTable } from './sizeAdvisor.js';
 
@@ -45,7 +45,7 @@ export function renderProduct(app, params) {
     </div>`;
 
     $$('.sz', app).forEach((b) => b.addEventListener('click', () => { sel = b.dataset.size; draw(); }));
-    $('#saBtn')?.addEventListener('click', () => openSizeAdvisor(fresh, (id) => { sel = id; draw(); toast(t('choose_size') + ': ' + sizeLabel(id.split(':')[1])); }));
+    $('#saBtn')?.addEventListener('click', () => openSizeAdvisor(fresh, (id) => { sel = id; draw(); toast(t('choose_size') + ': ' + sizeLabel(variantById(id)?.v.size ?? '')); }));
     $('#chartBtn')?.addEventListener('click', () => { const d = $$('details.acc', app)[1]; d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     $('#add')?.addEventListener('click', () => {
       if (!sel) { toast(t('choose_size')); $('.sizes', app).animate([{ transform: 'translateX(0)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(0)' }], 300); return; }

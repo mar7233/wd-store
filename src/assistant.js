@@ -1,4 +1,4 @@
-// WD assistant client. Live mode: Supabase edge function (Claude + tools on the server).
+// WD assistant client. Live mode: the WD agent edge function (tools, memory, approvals, review on the server).
 // Demo mode: the same tools run in the browser, using Claude through the page host when available,
 // otherwise simple keyword replies.
 import { api, state, LOOKS, productBySlug, soldPieces } from './store.js';
@@ -59,10 +59,21 @@ function offline(q) {
   return { text: getLang() === 'ar' ? 'يمكنني تنسيق إطلالة لكِ (للجامعة أو الخروج أو الشتاء أو الصيف)، أو مساعدتك في اختيار المقاس، أو نقلك إلى صفحة تتبّع الطلب.' : 'I can style a look (campus, going out, winter, summer), help with sizing, or take you to order tracking.', actions };
 }
 
-export async function askWd(history, onText) {
+// Live mode keeps the conversation on the server (memory, compaction, tracing); the browser only keeps its id.
+// key separates the floating chat from the studio chat.
+const convKey = (key) => `wd-conv-${key}`;
+function convId(key) { try { return sessionStorage.getItem(convKey(key)); } catch (_) { return null; } }
+function setConvId(key, id) { try { if (id) sessionStorage.setItem(convKey(key), id); } catch (_) { /* private mode */ } }
+
+export async function askWd(history, onText, key = 'fab') {
   const locale = getLang();
   if (api.mode === 'live') {
-    try { return await api.assistant(history, locale); } catch (_) { return offline(history[history.length - 1].content); }
+    const message = history[history.length - 1].content;
+    try {
+      const r = await api.assistant(message, convId(key), locale);
+      setConvId(key, r?.conversation_id);
+      return r;
+    } catch (_) { return offline(message); }
   }
   await connectHost();
   if (!sample) { await new Promise((r) => setTimeout(r, 350)); return offline(history[history.length - 1].content); }

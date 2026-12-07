@@ -1,9 +1,10 @@
 // Home: Mariam's studio (dress her, mix pieces, ask her, buy) + the runway ring.
 import { t, L, money, sizeLabel, getLang } from '../i18n.js';
-import { state, LOOKS, MIX, productBySlug, soldPieces, addToCart, cartTotals, subscribe, setQty } from '../store.js';
+import { state, LOOKS, MIX, productBySlug, soldPieces, addToCart, cartTotals, subscribe, setQty, variantById } from '../store.js';
 import { $, $$, esc, toast, reduceMotion } from '../ui.js';
 import { askWd, assistantMode, connectHost } from '../assistant.js';
-import { openSizeAdvisor } from './sizeAdvisor.js';
+import { renderAgentExtras } from '../agentUi.js';
+import { openSizeAdvisor, savedBody } from './sizeAdvisor.js';
 import { go } from '../router.js';
 
 const CHIPS = [['all', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'], ['uni', 'M3 9l9-5 9 5-9 5zM7 11v5c3 2 7 2 10 0v-5'], ['out', 'M12 3a6 6 0 0 1 6 6c0 5-6 12-6 12S6 14 6 9a6 6 0 0 1 6-6z'], ['winter', 'M12 2v20M4 6l16 12M20 6 4 18'], ['classic', 'M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z'], ['summer', 'M12 4V2M12 22v-2M4 12H2M22 12h-2M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z']];
@@ -178,22 +179,30 @@ export function renderHome(app, params) {
     const v = e.target.closest('[data-v]'); if (v) { addToCart(v.dataset.v, 1, curLookId()) ? toast(t('added')) : toast(t('out_of_stock')); openPiece = null; if (buying) continueLook(); else renderPieces(); return; }
     const sa = e.target.closest('[data-sa]'); if (sa) { const p = productBySlug(sa.dataset.sa); openSizeAdvisor(p, (vid2) => { addToCart(vid2, 1, curLookId()); toast(t('added')); openPiece = null; if (buying) continueLook(); else renderPieces(); }); }
   });
-  // "buy the look": one-size pieces go straight in; sized pieces open their size row one after another
+  // "buy the look": one-size pieces go straight in; sized pieces use her saved usual size when it is in stock,
+  // otherwise each remaining piece opens its size row in turn, with a hint naming the piece.
   let buying = false;
   const curLookId = () => (LOOKS.some((x) => x.id === S.key) ? S.key : null);
-  const inBag = (p) => state.cart.some((c) => c.variant_id.split(':')[0] === p.slug && (c.look_id || null) === curLookId());
-  function continueLook() {
+  // variant ids differ between demo ("slug:size") and live (uuid), so resolve the product through the catalogue
+  const inBag = (p) => state.cart.some((c) => variantById(c.variant_id)?.p.slug === p.slug && (c.look_id || null) === curLookId());
+  async function continueLook() {
     const missing = soldPieces(lookData(S.key)).filter((p) => !inBag(p));
     let added = 0;
-    missing.filter((p) => p.variants.length === 1).forEach((p) => { if (addToCart(p.variants[0].id, 1, curLookId())) added++; });
-    const next = missing.find((p) => p.variants.length > 1);
-    if (added) toast(t('added'));
+    if (!buying) {
+      const usual = (await savedBody().catch(() => ({})))?.usual;
+      for (const p of missing) {
+        const v = p.variants.length === 1 ? p.variants[0] : usual && p.variants.find((x) => x.size === usual && x.stock > 0);
+        if (v && addToCart(v.id, 1, curLookId())) added++;
+      }
+    }
+    const next = soldPieces(lookData(S.key)).find((p) => !inBag(p) && p.variants.length > 1);
     openPiece = next ? next.slug : null; buying = !!next;
-    if (!next && !added && !missing.length) toast(t('added'));
+    if (next) toast(`${added ? t('added') + ' · ' : ''}${t('choose_size')}: ${L(next, 'name')}`);
+    else if (added || !missing.length) toast(t('added'));
     renderPieces();
     if (next) $(`#pieces [data-open="${next.slug}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
-  on($('#buyLook'), 'click', continueLook);
+  on($('#buyLook'), 'click', () => { buying = false; continueLook(); });
   /* ---------- studio cart ---------- */
   function renderCart() {
     const tot = cartTotals();
@@ -257,11 +266,10 @@ export function renderHome(app, params) {
   let busy = false;
   async function sask(q) {
     if (busy) return; busy = true; bubble('me', q); hist2.push({ role: 'user', content: q }); const b = bubble('bot', '…');
-    const r = await askWd(hist2, (txt) => { b.textContent = txt; });
+    const r = await askWd(hist2, (txt) => { b.textContent = txt; }, 'studio');
     b.textContent = r.text || b.textContent; hist2.push({ role: 'assistant', content: b.textContent });
     (r.actions || []).forEach((a) => { if (a.type === 'look' && LOOKS.some((l) => l.id === a.id)) pick(a.id); if (a.type === 'goto') go(a.route); });
-    const prods = [...new Set((r.actions || []).filter((a) => a.type === 'product').map((a) => a.slug))].map(productBySlug).filter(Boolean);
-    if (prods.length) { const row = document.createElement('div'); row.className = 'msg-cards'; row.innerHTML = prods.map((p) => `<a class="mini" href="#p-${p.slug}"><img src="${esc(p.image)}" alt=""><span>${esc(L(p, 'name'))}<br>${money(p.price)}</span></a>`).join(''); slog.appendChild(row); slog.scrollTop = slog.scrollHeight; }
+    renderAgentExtras(slog, r.actions, { studio: true });
     busy = false;
   }
   on($('#ssugg'), 'click', (e) => { const b = e.target.closest('button'); if (b) sask(b.textContent); });

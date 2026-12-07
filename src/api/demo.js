@@ -162,7 +162,7 @@ export const demo = {
     const coupon_discount = c ? couponMoney(c, subtotal - discount) : 0;
     if (c) c.uses++;
     const shipping_fee = subtotal - discount >= catalog.shipping.freeOver || c?.kind === 'free_shipping' ? 0 : zone.fee;
-    const status = payment === 'cod' ? 'confirmed' : 'pending_payment';
+    const status = payment === 'cod' ? 'awaiting_confirmation' : 'pending_payment';
     const o = {
       id: 'o-' + db.seq, number: 'WD-' + db.seq++, user_id: db.session, ...customer, payment_method: payment, payment_status: 'unpaid', status,
       subtotal, discount: discount + coupon_discount, coupon_code: c?.code || null, coupon_discount, shipping_fee, total: subtotal - discount - coupon_discount + shipping_fee,
@@ -305,4 +305,18 @@ export const demo = {
     db.users = db.users.filter((x) => x.id !== u.id); delete db.wishlist[u.id]; db.session = null; save(); authCbs.forEach((f) => f(null));
   },
   statusFlow: STATUS_FLOW,
+  // agent features need the live backend; demo mode shows empty panels
+  async approveAction() { throw new Error('LIVE_ONLY'); },
+  async rejectAction() {},
+  async myMemory() { return []; },
+  async forgetMemory() {},
+  async myAgentActions() { return []; },
+  async myReturns() { return []; },
+  async adminReturns() { return []; },
+  async adminDecideReturn() {},
+  async adminTraces() { return []; },
+  async adminSpans() { return []; },
+  async adminEvals() { return { runs: [], results: [] }; },
+  async adminStartEvals() { throw new Error('LIVE_ONLY'); },
+  async adminReindex() { return { ok: false, reason: 'LIVE_ONLY' }; },
 };

@@ -11,6 +11,7 @@ const STATUS = {
     cancelled: 'أُلغي',
     returned: 'أُعيد وتم استلامه',
     pending_payment: 'بانتظار الدفع',
+    awaiting_confirmation: 'وصلنا، وسنتواصل معكِ قريبًا لتأكيده 🤍',
   },
   en: {
     confirmed: 'is confirmed ✅ and we are getting it ready',
@@ -21,11 +22,12 @@ const STATUS = {
     cancelled: 'was cancelled',
     returned: 'was returned and received',
     pending_payment: 'is waiting for payment',
+    awaiting_confirmation: 'was received; we will contact you soon to confirm it 🤍',
   },
 };
 
 // Statuses that trigger a message to the customer.
-export const NOTIFY_STATUSES = ['confirmed', 'preparing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled', 'returned'];
+export const NOTIFY_STATUSES = ['awaiting_confirmation', 'confirmed', 'preparing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled', 'returned'];
 
 export const statusText = (status, locale = 'ar') => (STATUS[locale] || STATUS.ar)[status] || status;
 

@@ -49,7 +49,7 @@ WD is built to be used for real, not only as a demo. From the admin panel the ow
 **For customers**
 - 🎨 **Studio** — 10 complete looks on an illustrated model, with motion, framing, undo/redo and a "pick for me" button.
 - 🧩 **Mix & match** — tops and bottoms drawn on the same pose, so they combine freely.
-- 💬 **Ask WD** — an AI stylist (Gemini) that calls real tools: product search, size advice, look lookup and order tracking. It only recommends pieces that exist, at their real prices.
+- 🤖 **WD agent** — an AI customer-service and styling agent (details below). It answers from the store's own data and policies, tracks and lists the customer's orders, prepares cancellations and return/exchange requests that she confirms with one tap, remembers her size and colours when she asks, and offers "Add to bag" buttons.
 - 📏 **Size advisor** — different logic for fitted, relaxed, oversized, skirt and trouser cuts, from height and weight or tape measurements.
 - 🛍️ **Shop** — 33 pieces, each sold on its own, with filters, search, stock per size, wishlist and back-in-stock alerts.
 - 💸 **Full-look discount and discount codes** — percent, fixed or free shipping, with minimum order, usage limits and dates.
@@ -60,6 +60,36 @@ WD is built to be used for real, not only as a demo. From the admin panel the ow
 - 🛠️ **Admin panel** — orders and status updates, add/edit/hide pieces with image upload, sizes and stock, discount codes, fit feedback, and an activity log.
 - 📲 **WhatsApp** — a ready message to the customer on every status change, plus a bot that answers customers with the same AI assistant.
 - 🔐 **Admin sign-in confirmed by an emailed one-time code.**
+- 🧭 **Agent dashboard** — approve or decline return requests, read every conversation trace step by step, run the eval suite, and re-index the policy knowledge base.
+
+## The WD agent
+
+The assistant is a full agent, not a chatbot. Every customer message runs through the same loop:
+
+```mermaid
+flowchart LR
+    M[Customer message] --> P{Permissions<br>who is asking?}
+    P --> R[1 · Research<br>read tools + RAG]
+    R --> E[2 · Execute<br>prepare actions]
+    E --> V[3 · Review<br>grounding check]
+    V --> A[Answer + cards]
+    E -.->|Confirm card| H((Customer<br>approves))
+    H -->|RPC as the customer| DB[(Database)]
+    DB -.->|return requests| S((Staff<br>approve))
+```
+
+| Capability | How it works |
+| --- | --- |
+| **Tools** | 10 tools: `search_products`, `size_advice`, `show_look`, `search_policy`, `track_order`, `list_my_orders`, `remember_preference`, `add_to_cart`, `cancel_order`, `request_return`. Each declares an access level (public / signed-in) and a kind (read / memory / action). |
+| **Permissions** | The customer's identity comes from her verified JWT, never from the model. A permission guard blocks signed-in tools for visitors, every user tool filters by her id, and the database re-checks ownership when she approves. |
+| **Human in the loop** | Action tools never change anything. They create a pending action and show a **Confirm** card; the change runs only when the customer presses it (`approve_agent_action`, executed with her own session). Return and exchange requests then wait for **staff approval** in the admin panel. |
+| **RAG** | Store policies (returns, exchanges, cancellation, shipping, payment, sizing, care, privacy) live in a knowledge base, split into chunks per language. Retrieval is hybrid — Gemini embeddings in pgvector + PostgreSQL full-text search, merged with reciprocal rank fusion — and answers show their sources. |
+| **Memory** | Short-term: the conversation is stored server-side. **Compaction:** when it grows long, older turns are folded into a running summary by a smaller model. Long-term: facts the customer asks WD to remember, which she can see and delete in her account. |
+| **Loop limits** | At most 6 model steps, 10 tool calls and 2 action proposals per turn, and a 40-second time budget; if a limit is hit, the agent gives a final answer without tools. |
+| **Research → execute → review** | The agent researches with read tools, prepares actions, and then a reviewer model checks the draft against the tool results and rewrites it if it is not grounded or claims something happened without approval. |
+| **Tracing** | Every turn is stored as a trace with ordered spans (model calls, tools, guards, retrieval, review, compaction), tokens and timing. Phone numbers and emails are masked. Staff browse them in the admin panel. |
+| **Evals** | 17 cases (policy answers, catalogue, sizing, permissions, approvals, prompt injection, memory, staying on topic, Modern Standard Arabic) run against the real agent from the admin panel. Each is scored on tools used, forbidden tools, required/banned phrases, approval cards, and an LLM judge for groundedness. |
+| **MCP server** | `POST /functions/v1/assistant/mcp` speaks the Model Context Protocol, so any MCP client can use the WD tools. With the customer's bearer token it can reach her orders; actions still need her confirmation on the site. |
 
 ## Tech stack
 
@@ -68,7 +98,8 @@ WD is built to be used for real, not only as a demo. From the admin panel the ow
 | Frontend | Vite, vanilla JavaScript (ES modules), hash router, custom CSS, Arabic RTL + English |
 | Backend | Supabase: PostgreSQL with Row Level Security, Auth, Storage, pg_cron, pg_net |
 | Server logic | SQL functions (`place_order`, `track_order`, admin functions) and Edge Functions in Deno/TypeScript |
-| AI | Gemini with tool calling (falls back between Flash models when one is busy); Claude supported as an alternative |
+| AI | Gemini with tool calling (falls back between Flash models when one is busy), Gemini embeddings + pgvector for retrieval; Claude supported as an alternative |
+| Agent protocol | MCP server (JSON-RPC 2.0 over HTTP) exposing the same tools to any MCP client |
 | Messaging | WhatsApp Cloud API, email through SMTP |
 | Payments | Paymob (payment intention + HMAC-signed webhook) |
 | Quality | GitHub Actions (build, `npm audit`, secret scan, Deno type check), Dependabot |
@@ -80,9 +111,10 @@ flowchart LR
     U[Customer / Admin<br>browser] -->|HTTPS| SITE[Static site<br>Vite build]
     SITE -->|supabase-js| AUTH[Supabase Auth]
     SITE -->|REST + RPC| DB[(PostgreSQL<br>Row Level Security)]
-    SITE --> FN_A[Edge Function<br>assistant]
-    FN_A -->|tool calls| DB
-    FN_A --> GEM[Gemini API]
+    SITE --> FN_A[Edge Function<br>assistant · agent]
+    MCPC[MCP clients] -->|JSON-RPC| FN_A
+    FN_A -->|tools · traces · memory| DB
+    FN_A --> GEM[Gemini API<br>chat + embeddings]
     DB -->|order event trigger<br>pg_net| FN_W[Edge Function<br>notify-whatsapp]
     FN_W --> WA[WhatsApp Cloud API]
     WA -->|customer messages| FN_B[Edge Function<br>whatsapp-webhook]
@@ -101,7 +133,8 @@ Security was a core part of the project, not an afterthought:
 - **Admin second step:** a one-time code sent by email, valid for 12 hours.
 - **Rate limits** on sign-in, orders, tracking, discount codes and the AI assistant; **append-only audit log** for every admin change.
 - **Privacy:** customers can delete their account; old orders are anonymized automatically.
-- **42 automated security tests** ([`scripts/security-tests.sql`](scripts/security-tests.sql)) run as a visitor and as a customer against the live database inside a rolled-back transaction — all passing.
+- **AI agent permissions:** the agent acts only as the signed-in customer, cannot approve its own actions, and cannot see other customers' data; traces are staff-only.
+- **52 automated security tests** ([`scripts/security-tests.sql`](scripts/security-tests.sql)) run as a visitor and as customers against the live database inside a rolled-back transaction — all passing — plus offline agent tests ([`supabase/functions/tests/agent_test.ts`](supabase/functions/tests/agent_test.ts)) for the guard, loop limits, review step and MCP server.
 - Security headers (CSP, HSTS, frame and referrer policies) and a launch checklist in [SECURITY.md](SECURITY.md).
 
 ## Screenshots
@@ -134,7 +167,8 @@ src/
   data/           catalogue: 33 pieces, 10 looks, shipping zones
 supabase/
   migrations/     schema, RLS policies, SQL functions, security hardening
-  functions/      assistant, whatsapp-webhook, notify-whatsapp, paymob-intention, paymob-webhook
+  functions/      assistant (agent), whatsapp-webhook, notify-whatsapp, paymob-intention, paymob-webhook
+    _shared/agent/  agent loop, tools + permissions, RAG, memory, tracer, evals, MCP server
 scripts/          seed generator, image cropping, security tests, backup
 public/assets/    Mariam's looks, product images, logo
 ```

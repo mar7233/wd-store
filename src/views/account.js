@@ -1,9 +1,11 @@
-// Account: sign in / sign up, my orders (with fit feedback on delivered pieces), saved size, wishlist.
+// Account: sign in / sign up, my orders (with fit feedback on delivered pieces), saved size, wishlist,
+// and what the WD assistant remembers / is waiting for her approval / return requests.
 import { t, L, money, sizeLabel } from '../i18n.js';
 import { api, state, refreshUser, productById, ls } from '../store.js';
 import { $, $$, esc, toast, productCard } from '../ui.js';
 import { timelineHtml } from './track.js';
 import { savedBody } from './sizeAdvisor.js';
+import { renderAgentExtras } from '../agentUi.js';
 
 const authMsg = (e) => { const m = String(e.message || '') + ' ' + String(e.code || ''); if (/email_send_rate|security purposes/i.test(m)) return t('auth_wait'); if (/rate|too many/i.test(m)) return t('RATE_LIMITED'); if (/UNCONFIRMED/.test(m)) return t('auth_unconfirmed'); return /FAILED|Invalid login/i.test(m) ? t('auth_err') : /EXISTS|registered/i.test(m) ? t('have_account') + ' ✓' : /INVALID|Password|email/i.test(m) ? t('err_required') : t('err_generic'); };
 
@@ -14,7 +16,7 @@ export function renderAccount(app, params) {
     app.innerHTML = `<div class="wrap" style="max-width:960px">
       <div class="page-head"><div><h1>${t('welcome', { n: esc(state.user.full_name || state.user.email.split('@')[0]) })}</h1><p>${esc(state.user.email)}</p></div>
         <div style="display:flex;gap:8px">${state.user.is_admin ? `<a class="btn soft" href="#admin">${t('nav_admin')}</a>` : ''}<button class="btn ghost" id="out">${t('logout')}</button></div></div>
-      <div class="tabs" role="tablist">${[['orders', 'my_orders'], ['wish', 'my_wishlist'], ['size', 'saved_size'], ['security', 'security']].map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${t(l)}</button>`).join('')}</div>
+      <div class="tabs" role="tablist">${[['orders', 'my_orders'], ['wish', 'my_wishlist'], ['size', 'saved_size'], ['assistant', 'acc_assistant'], ['security', 'security']].map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${t(l)}</button>`).join('')}</div>
       <div id="tabBody"><p class="muted">…</p></div></div>`;
     $('#out').onclick = async () => { await api.signOut(); await refreshUser(); renderAccount(app, {}); };
     $$('.tabs button', app).forEach((b) => (b.onclick = () => { tab = b.dataset.tab; draw(); }));
@@ -49,6 +51,26 @@ export function renderAccount(app, params) {
         if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = t('sure'); return; }
         try { await api.deleteAccount(); await refreshUser(); toast(t('deleted_account')); location.hash = '#home'; } catch (_) { toast(t('err_generic')); }
       });
+    }
+
+    if (tab === 'assistant') {
+      const [mem, acts, reqs] = await Promise.all([api.myMemory(), api.myAgentActions(), api.myReturns()]);
+      const pending = acts.filter((a) => a.status === 'pending' && new Date(a.expires_at) > new Date());
+      const reqPill = (s) => `<span class="pill ${s === 'approved' ? 'ok' : s === 'rejected' ? 'bad' : 'warn'}">${t('req_' + s)}</span>`;
+      body.innerHTML = `<div style="display:grid;gap:18px;max-width:640px">
+        ${pending.length ? `<div class="panel"><h2>${t('ag_needs_ok')}</h2><div id="pend" style="display:grid;gap:8px"></div></div>` : ''}
+        <div class="panel"><h2>${t('mem_title')}</h2>
+          ${mem.length ? `<div class="mem-list">${mem.map((m) => `<div class="mem-row"><span><span class="muted small">${t('mem_' + m.key)}</span><br>${esc(m.value)}</span>
+            <button class="btn ghost sm" data-forget="${esc(m.key)}">${t('mem_forget')}</button></div>`).join('')}</div>` : `<p class="muted small" style="margin:0">${t('mem_empty')}</p>`}</div>
+        <div class="panel"><h2>${t('req_title')}</h2>
+          ${reqs.length ? `<div class="req-list">${reqs.map((r) => `<div class="req-row"><span><b>${esc(r.orders?.number ?? '')}</b> · ${t('req_' + r.kind)}<br>
+            <span class="small muted">${esc(r.reason)}</span>${r.admin_note ? `<br><span class="small">${t('req_note')}: ${esc(r.admin_note)}</span>` : ''}</span>${reqPill(r.status)}</div>`).join('')}</div>`
+            : `<p class="muted small" style="margin:0">${t('req_empty')}</p>`}</div></div>`;
+      if (pending.length) renderAgentExtras($('#pend'), pending.map((a) => ({ type: 'approval', id: a.id, kind: a.kind, number: '', summary_ar: a.summary_ar, summary_en: a.summary_en })));
+      body.onclick = async (e) => {
+        const f = e.target.closest('[data-forget]'); if (!f) return;
+        try { await api.forgetMemory(f.dataset.forget); f.closest('.mem-row').remove(); } catch (_) { toast(t('err_generic')); }
+      };
     }
 
     if (tab === 'size') {

@@ -175,6 +175,7 @@ table.chart th,table.chart td{padding:8px;border-bottom:1px solid var(--line);te
 .status-pill{display:inline-flex;padding:4px 12px;border-radius:99px;font-size:13px;background:var(--paper2)}
 .status-pill.delivered,.status-pill.paid{background:#dcebdf;color:#2f5e3d}.status-pill.cancelled,.status-pill.failed{background:#f3dada;color:#7a2a2b}
 .status-pill.pending_payment{background:#f6e3cf;color:#7d4520}
+.status-pill.awaiting_confirmation{background:#f6e9dc;color:#8a5a1c}
 
 /* account + admin */
 .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
@@ -238,3 +239,29 @@ a.btn{text-decoration:none}
 .tbl input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--ink)}
 .logo .wm{width:60px;height:58px;color:var(--ink);overflow:visible}
 footer.site .logo .wm{color:#f4efe8;--wm-accent:#c9a27a;width:84px;height:80px}
+
+/* agent: approval cards, add-to-bag, policy sources */
+.btn.sm{min-height:36px;padding:0 14px;font-size:13px}
+.ag-wrap{align-self:stretch}
+.ag-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px;justify-content:space-between}
+.ag-approval{flex-direction:column;align-items:stretch;border-color:var(--brown);background:var(--card)}
+.ag-tag{align-self:flex-start;font-size:11px;padding:2px 10px;border-radius:99px;background:var(--brown);color:#fff}
+.ag-row{display:flex;gap:8px}
+.ag-approval.done{border-color:var(--ok)}.ag-approval.done .ag-result{color:var(--ok)}
+.ag-approval.failed .ag-result{color:var(--bad)}
+.ag-btn{align-self:flex-start}
+.src-chips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:88%}
+.src-chip{font-size:11px;padding:3px 10px;border-radius:99px;background:var(--paper2);color:var(--ink2)}
+.studio .ag-card,.studio .src-chip{color:#191514}
+/* account + admin agent panels */
+.mem-list,.req-list{display:grid;gap:8px;margin:10px 0}
+.mem-row,.req-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:14px}
+.pill{font-size:11px;padding:2px 10px;border-radius:99px;background:var(--paper2)}
+.pill.ok{background:#e3efe6;color:var(--ok)}.pill.bad{background:#f4e1e1;color:var(--bad)}.pill.warn{background:#f6e9dc;color:var(--warn)}
+.trace{border:1px solid var(--line);border-radius:12px;background:#fff;margin:8px 0}
+.trace summary{cursor:pointer;padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px}
+.trace .q{flex:1 1 260px;font-weight:500}
+.spans{padding:0 12px 12px;display:grid;gap:6px}
+.span{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--paper);border-radius:8px;padding:6px 8px;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto}
+.span.bad{background:#f8e9e9}
+.span b{font-family:inherit}

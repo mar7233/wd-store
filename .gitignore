@@ -7,3 +7,4 @@ supabase/.temp
 backups/
 *.age
 key.txt
+deno.lock

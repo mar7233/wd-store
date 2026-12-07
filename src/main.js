@@ -6,6 +6,7 @@ import { t, L, money, sizeLabel, getLang, setLang, applyDir, onLang } from './i1
 import { api, state, subscribe, cartCount, cartTotals, setQty, loadCatalog, refreshUser, LOOKS, productBySlug, toggleWish } from './store.js';
 import { $, $$, esc, ICON, toast, closeModal } from './ui.js';
 import { askWd, assistantMode, connectHost } from './assistant.js';
+import { renderAgentExtras } from './agentUi.js';
 import { route, go, render, startRouter, currentRoute } from './router.js';
 import { renderHome } from './views/home.js';
 import { renderShop } from './views/shop.js';
@@ -111,15 +112,7 @@ async function ask(q) {
   const b = bubble('bot', '…');
   const r = await askWd(chatHist, (txt) => { b.textContent = txt; });
   b.textContent = r.text || b.textContent; chatHist.push({ role: 'assistant', content: b.textContent });
-  const log = $('#clog');
-  const cards = [];
-  (r.actions || []).forEach((a) => {
-    if (a.type === 'product') { const p = productBySlug(a.slug); if (p && !cards.some((c) => c.k === p.slug)) cards.push({ k: p.slug, html: `<a class="mini" href="#p-${p.slug}"><img src="${esc(p.image)}" alt=""><span>${esc(L(p, 'name'))}<br>${money(p.price)}</span></a>` }); }
-    if (a.type === 'look') { const l = LOOKS.find((x) => x.id === a.id); if (l) cards.push({ k: 'l' + l.id, html: `<a class="mini" href="#home?look=${l.id}"><img src="assets/looks/${l.id}-s.webp" alt=""><span>${esc(L(l.name))}<br>${t('open_in_studio')}</span></a>` }); }
-    if (a.type === 'order') cards.push({ k: 'o' + a.number, html: `<a class="mini" href="#track?order=${encodeURIComponent(a.number)}"><span style="padding:14px 8px">${ICON.truck}<br><b>${esc(a.number)}</b><br>${t('track_this')}</span></a>` });
-    if (a.type === 'goto' && a.route) cards.push({ k: 'g' + a.route, html: `<a class="mini" href="#${esc(a.route)}"><span style="padding:14px 8px">→ ${esc(a.route)}</span></a>` });
-  });
-  if (cards.length) { const row = document.createElement('div'); row.className = 'msg-cards'; row.innerHTML = cards.map((c) => c.html).join(''); log.appendChild(row); log.scrollTop = log.scrollHeight; }
+  renderAgentExtras($('#clog'), r.actions);
   chatBusy = false;
 }
 export function openChat(prefill) {

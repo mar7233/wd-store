@@ -1,10 +1,11 @@
-// Admin: orders by status (move them through preparing -> courier -> delivered), stock, fit feedback.
+// Admin: orders by status (move them through preparing -> courier -> delivered), stock, fit feedback, AI agent.
 import { t, L, money, sizeLabel } from '../i18n.js';
 import { api, state, loadCatalog, productBySlug } from '../store.js';
 import { $, $$, esc, toast, openModal } from '../ui.js';
 import { orderMessage, waPhone } from '../../supabase/functions/_shared/orderMessages.js';
 import { couponError } from './checkout.js';
 import { renderProductsTab } from './adminProducts.js';
+import { renderAgentTab } from './adminAgent.js';
 
 const SITE = () => location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '').replace(/\/$/, '');
 const waLink = (o, status) => { const to = waPhone(o.phone); return to ? `https://wa.me/${to}?text=${encodeURIComponent(orderMessage({ ...o, status: status || o.status }, SITE()))}` : ''; };
@@ -17,7 +18,7 @@ function showWa(o, status) {
 }
 const fmtDate = (d) => (d ? new Date(d).toLocaleString() : '—');
 
-const ALL = ['pending_payment', 'confirmed', 'preparing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled', 'returned'];
+const ALL = ['pending_payment', 'awaiting_confirmation', 'confirmed', 'preparing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled', 'returned'];
 
 // Second step for staff: a 6-digit code sent to the admin's email (valid for one sign-in, admin access lasts 12 hours)
 function adminCodeGate(app, params) {
@@ -53,7 +54,7 @@ export async function renderAdmin(app, params) {
   let tab = params.tab || 'orders', filter = '';
   const draw = async () => {
     app.innerHTML = `<div class="wrap"><div class="page-head"><h1>${t('admin_title')}</h1></div>
-      <div class="tabs" role="tablist">${[['orders', 'orders'], ['products', 'products_tab'], ['coupons', 'coupons'], ['whatsapp', 'whatsapp'], ['stock', 'stock'], ['feedback', 'feedback'], ['audit', 'audit']].map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${t(l)}</button>`).join('')}</div>
+      <div class="tabs" role="tablist">${[['orders', 'orders'], ['products', 'products_tab'], ['coupons', 'coupons'], ['whatsapp', 'whatsapp'], ['stock', 'stock'], ['feedback', 'feedback'], ['agent', 'agent_tab'], ['audit', 'audit']].map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${t(l)}</button>`).join('')}</div>
       <div id="ab"><p class="muted">…</p></div></div>`;
     $$('.tabs button', app).forEach((b) => (b.onclick = () => { tab = b.dataset.tab; draw(); }));
     const body = $('#ab');
@@ -72,6 +73,8 @@ export async function renderAdmin(app, params) {
             <label class="field">${t('tracking_no')}<input name="tracking" value="${esc(o.tracking_number || '')}"></label>
             <label class="field">${t('note')}<input name="note"></label>
             <button class="btn">${t('save')}</button></form>`}
+          ${o.status === 'awaiting_confirmation' ? `<div class="small" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${t('confirm_hint')}
+            <button type="button" class="btn sm" data-confirm="${esc(o.id)}">✓ ${t('confirm_order')}</button></div>` : ''}
           <div><button type="button" class="link small" data-wa="${esc(o.id)}">💬 ${t('wa_send')}${o.whatsapp_opt_in === false ? ' (✕)' : ''}</button></div>
         </div>`).join('')}</div>` : `<p class="muted">${t('no_orders')}</p>`}`;
       $('#sf').onclick = (e) => { const c = e.target.closest('[data-s]'); if (c) { filter = c.dataset.s; draw(); } };
@@ -83,10 +86,23 @@ export async function renderAdmin(app, params) {
           if (o && o.whatsapp_opt_in !== false) showWa({ ...o, carrier: f.carrier || o.carrier, tracking_number: f.tracking || o.tracking_number }, f.status);
         } catch (err) { toast(String(err.message || t('err_generic'))); }
       }));
-      body.addEventListener('click', (e) => { const b = e.target.closest('[data-wa]'); if (b) showWa(orders.find((x) => x.id === b.dataset.wa)); });
+      body.addEventListener('click', async (e) => {
+        const b = e.target.closest('[data-wa]'); if (b) showWa(orders.find((x) => x.id === b.dataset.wa));
+        // one-click confirmation of a cash-on-delivery order after calling the customer
+        const c = e.target.closest('[data-confirm]');
+        if (c) {
+          c.disabled = true;
+          try {
+            await api.adminSetStatus(c.dataset.confirm, 'confirmed', null, null, null); toast('✓'); await draw();
+            const o = orders.find((x) => x.id === c.dataset.confirm);
+            if (o && o.whatsapp_opt_in !== false) showWa(o, 'confirmed');
+          } catch (err) { c.disabled = false; toast(String(err.message || t('err_generic'))); }
+        }
+      });
     }
 
     if (tab === 'products') await renderProductsTab(body);
+    if (tab === 'agent') await renderAgentTab(body);
 
     if (tab === 'audit') {
       const rows = await api.adminAudit();

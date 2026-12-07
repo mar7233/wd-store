@@ -56,7 +56,10 @@ export function createLive(url, anonKey) {
       }
       return { user: data.user };
     },
-    async signOut() { await sb.auth.signOut(); },
+    async signOut() {
+      await sb.auth.signOut();
+      try { sessionStorage.removeItem('wd-conv-fab'); sessionStorage.removeItem('wd-conv-studio'); } catch (_) { /* private mode */ }
+    },
     async getProfile() {
       const { data: u } = await sb.auth.getUser(); if (!u.user) return null;
       const { data } = await sb.from('profiles').select('full_name,phone,size_profile').eq('id', u.user.id).single();
@@ -161,8 +164,51 @@ export function createLive(url, anonKey) {
       data.forEach((f) => { const slug = f.order_items?.products?.slug; if (!slug) return; const r = (by[slug] ||= { small: 0, right: 0, large: 0 }); r[f.result]++; });
       return Object.entries(by).map(([slug, r]) => ({ slug, ...r }));
     },
-    async assistant(messages, locale) {
-      const { data, error } = await sb.functions.invoke('assistant', { body: { messages, locale } });
+    async assistant(message, conversationId, locale) {
+      const { data, error } = await sb.functions.invoke('assistant', { body: { message, conversation_id: conversationId, locale } });
+      fail(error); return data;
+    },
+    // ---------- agent: approvals, memory, requests ----------
+    async approveAction(id) { const { data, error } = await sb.rpc('approve_agent_action', { p_id: id }); fail(error); return data; },
+    async rejectAction(id) { fail((await sb.rpc('reject_agent_action', { p_id: id })).error); },
+    async myMemory() { const { data, error } = await sb.from('agent_memory').select('key,value,updated_at').order('key'); fail(error); return data; },
+    async forgetMemory(key) { fail((await sb.from('agent_memory').delete().eq('key', key)).error); },
+    async myAgentActions() {
+      const { data, error } = await sb.from('agent_actions').select('id,kind,status,summary_ar,summary_en,created_at,expires_at,result')
+        .order('created_at', { ascending: false }).limit(20);
+      fail(error); return data;
+    },
+    async myReturns() {
+      const { data, error } = await sb.from('return_requests').select('id,kind,reason,status,admin_note,created_at,orders(number)')
+        .order('created_at', { ascending: false }).limit(20);
+      fail(error); return data;
+    },
+    async adminReturns() {
+      const { data, error } = await sb.from('return_requests').select('id,kind,reason,items,status,admin_note,created_at,orders(number,full_name,total)')
+        .order('created_at', { ascending: false }).limit(50);
+      fail(error); return data;
+    },
+    async adminDecideReturn(id, approve, note) { fail((await sb.rpc('admin_decide_return', { p_id: id, p_approve: approve, p_note: note || null })).error); },
+    async adminTraces() {
+      const { data, error } = await sb.from('agent_traces')
+        .select('id,channel,model,question,answer,stop_reason,steps,tool_calls,reviewed,review_changed,input_tokens,output_tokens,duration_ms,error,created_at')
+        .is('eval_run_id', null).order('created_at', { ascending: false }).limit(40);
+      fail(error); return data;
+    },
+    async adminSpans(traceId) {
+      const { data, error } = await sb.from('agent_spans').select('seq,kind,name,input,output,ok,ms').eq('trace_id', traceId).order('seq');
+      fail(error); return data;
+    },
+    async adminEvals() {
+      const { data: runs, error } = await sb.from('eval_runs').select('*').order('started_at', { ascending: false }).limit(5);
+      fail(error);
+      const last = runs?.[0];
+      const { data: results } = last ? await sb.from('eval_results').select('case_id,passed,checks,answer,tools,ms').eq('run_id', last.id).order('case_id') : { data: [] };
+      return { runs: runs ?? [], results: results ?? [] };
+    },
+    async adminStartEvals() { const { data, error } = await sb.rpc('start_eval_run'); fail(error); return data; },
+    async adminReindex() {
+      const { data, error } = await sb.functions.invoke('assistant/reindex', { body: {} });
       fail(error); return data;
     },
     async quoteCoupon(code, base, phone) {
